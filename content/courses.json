@@ -102,11 +102,11 @@
         "high_demand": false,
         "title": "Gastronomia Avançada - Práticas Gastronômicas",
         "description": "Aulas práticas para aprofundar técnica, repertório e execução em cozinha profissional.",
-        "duration": "12 aulas",
+        "duration": "15 aulas",
         "image": "/assets/photos/gastronomia-avancada-praticas-card.png",
         "alt": "Prato finalizado em aula de práticas gastronômicas avançadas",
-        "cta": "Consultar turma",
-        "href": "contato.html",
+        "cta": "Conhecer curso",
+        "href": "chef-avancado.html",
         "anchor": ""
       },
       {
