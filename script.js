@@ -1911,6 +1911,18 @@ document.querySelectorAll("[data-party-quote]").forEach((form) => {
   updateQuote();
 });
 
+// Upcoming courses notice is isolated from forms, tracking and student access.
+(() => {
+  const pages = ['index', 'a-escola', 'cursos', 'cursos-profissionalizantes', 'chef-profissional', 'confeitaria-profissional', 'chef-avancado'];
+  const page = (window.location.pathname.split('/').filter(Boolean).pop() || 'index').replace(/\.html$/, '');
+  if (!pages.includes(page) || !document.querySelector('meta[name="qf:sharing"][content="public"]') || document.getElementById('qf-march-notice-script')) return;
+  const notice = document.createElement('script');
+  notice.id = 'qf-march-notice-script';
+  notice.src = new URL('assets/announcements/march-2027.js?v=20261212-1', document.currentScript?.src || window.location.href).href;
+  notice.async = true;
+  document.head.appendChild(notice);
+})();
+
 const COOKIE_KEY = "qf_cookie_choice";
 
 if (!localStorage.getItem(COOKIE_KEY)) {
