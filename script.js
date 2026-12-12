@@ -1918,7 +1918,7 @@ document.querySelectorAll("[data-party-quote]").forEach((form) => {
   if (!pages.includes(page) || !document.querySelector('meta[name="qf:sharing"][content="public"]') || document.getElementById('qf-march-notice-script')) return;
   const notice = document.createElement('script');
   notice.id = 'qf-march-notice-script';
-  notice.src = new URL('assets/announcements/march-2027.js?v=20261212-1', document.currentScript?.src || window.location.href).href;
+  notice.src = new URL('assets/announcements/march-2027.js?v=20261212-2', document.currentScript?.src || window.location.href).href;
   notice.async = true;
   document.head.appendChild(notice);
 })();

@@ -10,8 +10,8 @@
   const generalPages = ['index', 'a-escola', 'cursos', 'cursos-profissionalizantes'];
   if (!hosts.includes(location.hostname) || (!generalPages.includes(page) && !courses.some(course => course.page === page)) || window.__qfMarchNoticeInstalled) return;
   window.__qfMarchNoticeInstalled = true;
-  const expiresAt = Date.parse('2027-03-01T00:00:00-03:00');
-  const key = 'qf_march_2027_notice_day';
+  const expiresAt = Date.parse('2027-01-01T00:00:00-03:00');
+  const key = 'qf_march_2027_special_2026_notice_day';
   const today = () => new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo' }).format(new Date());
   const storages = () => {
     const available = [];
@@ -29,7 +29,7 @@
   if (Date.now() >= expiresAt || seenToday()) return;
   const style = document.createElement('link');
   style.rel = 'stylesheet';
-  style.href = new URL('./march-2027.css?v=20261212-1', document.currentScript?.src || location.href).href;
+  style.href = new URL('./march-2027.css?v=20261212-2', document.currentScript?.src || location.href).href;
   style.addEventListener('load', () => {
     const deadline = Date.now() + 120_000;
     const attempt = () => {
@@ -57,13 +57,14 @@
     dialog.innerHTML = `
       <button class="qf-march-close" type="button" aria-label="Fechar aviso de novas turmas"><span aria-hidden="true">×</span></button>
       <div class="qf-march-heading">
-        <span class="qf-march-eyebrow">${specific ? 'Próxima turma' : 'Novas turmas'}</span>
-        <h2 id="qf-march-title">Início em <span>março/27</span></h2>
-        <p id="qf-march-description">${specific ? 'Conheça a formação e fale com a escola.' : 'Escolha o curso e conheça a formação.'}</p>
+        <span class="qf-march-eyebrow">Sua oportunidade é agora</span>
+        <h2 id="qf-march-title">Matricule-se ainda em <span>2026</span></h2>
+        <p class="qf-march-offer">com condições super especiais.</p>
+        <p id="qf-march-description">Garanta sua matrícula agora e comece sua formação em <strong>março/27.</strong></p>
       </div>
       <div class="qf-march-courses">${visible.map(course => `
-        <a class="qf-march-course" href="/${course.page}.html">
-          <span><small>${course.label}</small><strong>${course.name}</strong><span class="qf-march-link-label">Conhecer o curso</span></span>
+        <a class="qf-march-course" data-course="${course.page}" href="https://wa.me/5511947781922?text=${encodeURIComponent(`Olá! Quero aproveitar as condições super especiais para me matricular ainda em 2026 no curso ${course.name}, com início em março/27. Pode me informar as condições?`)}" target="_blank" rel="noopener noreferrer">
+          <span><strong>${course.name}</strong><span class="qf-march-link-label">Quero aproveitar as condições</span></span>
           <span class="qf-march-arrow" aria-hidden="true">↗</span>
         </a>`).join('')}
       </div>
